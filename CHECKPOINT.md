@@ -22,7 +22,7 @@ desojk.web.id live (Pages desojk-web-id) dengan desain 'Klasik dipoles' pilihan 
 
 ## Cara verifikasi
 - `curl -s https://desojk.web.id/ | grep -c 'lotmetrik?direct'`
-- `git -C 'Documents/IDX/DES Daftar Efek Syariah' status -sb  # desojk-v3...origin/desojk-v3`
+- `git -C 'Documents/IDX/des-daftar-efek-syariah' status -sb  # desojk-v3...origin/desojk-v3`
 
 ## Tangga checkpoint
 Anak tangga 0 (live 200, grep footer) dan 1 (commit di origin/desojk-v3) lolos. 2 sengaja tidak dijalankan: AGENTS.md proyek melarang merge desojk-v3 ke main. 3 sudah dijalankan fork 2 Nov; tidak deploy ulang.
