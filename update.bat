@@ -40,7 +40,7 @@ if not errorlevel 1 (
   echo Tidak ada perubahan data - tidak ada yang perlu di-publish.
   goto :done
 )
-git commit -m "Update data DES"
+git commit -m "Update data DES [des-prebuilt]"
 if errorlevel 1 goto :err
 git push
 if errorlevel 1 goto :err

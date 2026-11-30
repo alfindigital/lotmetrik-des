@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 
 SITE = "https://des.lotmetrik.my.id"
-CACHE_V = "301"
 
 
 def esc(s: str) -> str:
@@ -26,6 +25,8 @@ def build_saham_index(
     entered: list[str],
     exited: list[str],
     total_now: int,
+    total_history: int,
+    cache_version: str,
     latest_release_url: str,
 ) -> str:
     url = f"{SITE}/saham/"
@@ -146,7 +147,7 @@ h1{{font-size:clamp(1.25rem,4vw,1.55rem);letter-spacing:-.03em;margin:0 0 12px;f
     </a>
   </div>
   <h1>Cek status saham di Daftar Efek Syariah</h1>
-  <p class="lead">Ada 850 halaman jejak per emiten. Ketik kode saham di dashboard, atau buka daftar masuk/keluar rilis terbaru.</p>
+  <p class="lead">Ada {total_history} halaman jejak per emiten. Ketik kode saham di dashboard, atau buka daftar masuk/keluar rilis terbaru.</p>
   <p class="caveat">Data rilis {esc(last_lab)}: {total_now} efek syariah, {len(entered)} masuk, {len(exited)} keluar. Edukasi berbasis data, bukan rekomendasi beli/jual.</p>
   <div class="cta">
     <a class="btn p" href="/#lacak">Cari kode saham di dashboard</a>
@@ -164,7 +165,7 @@ h1{{font-size:clamp(1.25rem,4vw,1.55rem);letter-spacing:-.03em;margin:0 0 12px;f
     · Sumber: <a href="https://ojk.go.id/id/kanal/syariah/data-dan-statistik/daftar-efek-syariah/" rel="noopener" target="_blank">DES OJK</a></span>
     {social}</div>
 </div>
-<script src="/share.js?v={CACHE_V}" defer></script>
+<script src="/share.js?v={cache_version}" defer></script>
 </body>
 </html>
 """

@@ -586,7 +586,7 @@ h1{{font-size:clamp(1.25rem,4vw,1.55rem);letter-spacing:-.03em;line-height:1.2;m
   <p class="seo-blurb">{esc(seo_blurb)}</p>
   <p class="caveat">Angka muncul &amp; % syariah dihitung dari seluruh rilis DES sejak {esc(first_lab)}. Kalau emiten baru IPO, cek dulu kapan listing-nya agar tidak salah baca.</p>
 
-  {chips_html}
+{("  " + chips_html) if chips_html else ""}
   <div class="dots" role="img" aria-label="{esc(aria_dots)}">{dots_html}</div>
   <div class="stats-line" aria-label="Ringkasan jejak">
     <div class="stat"><span class="sv">{pct}%</span><span class="sl">rilis syariah</span></div>
@@ -971,6 +971,8 @@ def main() -> None:
             entered=entered,
             exited=exited,
             total_now=total_now,
+            total_history=len(present),
+            cache_version=cache_version,
             latest_release_url=latest_release_url,
         )
     )
