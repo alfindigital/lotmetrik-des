@@ -19,6 +19,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'push' || !contains(github.event.head_commit.message, '[des-prebuilt]')
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,6 +30,9 @@ jobs:
 
       - name: Install deps
         run: pip install openpyxl pillow
+
+      - name: Test nomor KEP OJK
+        run: python -m unittest discover -s _update -p test_build_data.py
 
       - name: Regenerasi data.js + sinkron angka + halaman SEO
         run: python _update/build_data.py

@@ -13,6 +13,8 @@ OJK_URL = (
     "daftar-efek-syariah/"
 )
 
+SOURCE_PAGES = {"2026_P2": OJK_URL + "Pages/Daftar-Efek-Syariah-KEP31PM012026.aspx"}
+
 MONTH_ID = {
     "Jan": "Januari",
     "Feb": "Februari",
@@ -232,9 +234,9 @@ def _ticker_links(codes: list[str], names: dict) -> str:
     ) + "</div>"
 
 
-def _footer(year: str) -> str:
+def _footer(year: str, source_url: str = OJK_URL) -> str:
     return f"""<div class="foot">
-  <span>© {escape(year)} <a href="https://lotmetrik.my.id/" rel="noopener" target="_blank">Lotmetrik</a> · Sumber: <a href="{OJK_URL}" rel="noopener" target="_blank">DES OJK</a></span>
+  <span>© {escape(year)} <a href="https://lotmetrik.my.id/" rel="noopener" target="_blank">Lotmetrik</a> · Sumber: <a href="{escape(source_url)}" rel="noopener" target="_blank">DES OJK</a></span>
   {_social_html()}
 </div>"""
 
@@ -361,7 +363,7 @@ def release_page_html(
   {movement_html}
   {members_html}
   <nav class="period-nav" aria-label="Navigasi rilis">{prev_link}{next_link}</nav>
-  {_footer(year)}
+  {_footer(year, SOURCE_PAGES.get(item["key"], OJK_URL))}
 </div>
 <script src="/share.js?v={cache_version}" defer></script>
 </body>
