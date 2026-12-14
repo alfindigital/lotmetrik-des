@@ -3,7 +3,7 @@
 > Pemilik project adalah NON-CODER. Jelaskan dalam Bahasa Indonesia santai, langkah "ketik ini", tanpa jargon. Laporkan hasil dengan jujur (kalau gagal bilang gagal), verifikasi sebelum klaim selesai.
 
 ## Status aktif (9 Okt 2026 — diverifikasi ulang ke live, lihat catatan di bawah)
-- **Folder proyek:** `C:\Users\GEEKOM A8\Documents\IDX\des-daftar-efek-syariah\` (pindah dari Desktop, Sep 2026) — **situs di ROOT repo ini** (konsolidasi 23 Sep: subfolder `des-flow-tool-v2\` dihapus, dulunya clone kedua repo yang sama).
+- **Folder proyek:** `C:\Users\GEEKOM A8\Documents\lotmetrik\produk\des\des-daftar-efek-syariah\` (pindah dari Desktop, Sep 2026) — **situs di ROOT repo ini** (konsolidasi 23 Sep: subfolder `des-flow-tool-v2\` dihapus, dulunya clone kedua repo yang sama).
 - **Handoff AI baru:** baca `HANDOFF.md` di folder ini (lokal saja, gitignored). Skill: `.cursor/skills/des-dashboard/SKILL.md` di folder ini juga. `CURSOR-HANDOFF.md` sudah TIDAK ADA — jangan dicari.
 - **Versi:** v2.5 LIVE. Cache **`?v=301`** (sama di lokal & live — dicek 9 Okt 2026). Commit konten terakhir: `f7e1bc50` di `lotmetrik-des` (cek `git log -1` untuk HEAD — commit docs tidak mengubah situs).
 - **Funnel:** `funnel.js` **v3** (internal, lihat komentar baris 1 file) — delay 5s, circle countdown **10s**, CTA `t.me/lotmetrik`, key sessionStorage **`lotmetrik-tg-funnel-v3`**.
