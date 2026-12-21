@@ -2,7 +2,7 @@
 """
 build_dist_desojk.py — Rakit folder ../dist (daftar putih) untuk deploy desojk.web.id di Cloudflare Pages.
 Hanya file publik yang ikut; dokumen internal, _update/, dan folder arsip tidak pernah ter-upload.
-Jalankan dari root repo:  python _update/build_dist_desojk.py
+Jalankan dari root repo:  python _update/build_dist_desojk.py (termasuk prerender beranda: _update/prerender_home.py)
 Deploy (butuh izin owner):  npx wrangler@4 pages deploy dist --project-name desojk-web-id --branch main --commit-dirty=true
 """
 import os
@@ -63,6 +63,9 @@ def main() -> None:
         red = cf_redirects(f.read())
     with open(os.path.join(DIST, "_redirects"), "w", encoding="utf-8", newline="\n") as f:
         f.write(red)
+
+    import prerender_home  # beranda statis (butuh playwright + Chrome; gagal keras kalau tidak ada)
+    prerender_home.main(DIST)
 
     total = sum(len(fs) for _, _, fs in os.walk(DIST))
     leaked = [p for p in ("AGENTS.md", "HANDOFF.md", "_update", "update.bat", ".git") if os.path.exists(os.path.join(DIST, p))]
