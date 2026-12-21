@@ -1,17 +1,16 @@
 <!-- ai-hub-checkpoint project=lotmetrik-des -->
-## lotmetrik-des - desojk.web.id: layout shift beranda dihilangkan, skor HP 57 -> 80
-- Waktu: 2026-12-21T03:28:56Z | Status pekerjaan: VERIFIED | Commit: bcf9c22b
-- Record: checkpoints/events/2026-12/lotmetrik-des-4c4e4ad2c6025ed28c39ddead3cb9332.md | Memory: terkirim ke Hindsight
+## lotmetrik-des - desojk.web.id: beranda HP 80->95 (TBT 516->239 ms), halaman rilis CLS 0
+- Waktu: 2026-12-21T05:43:02Z | Status pekerjaan: VERIFIED | Commit: 859534e8
+- Record: checkpoints/events/2026-12/lotmetrik-des-ee2715ce6585575e8fe2d7715dca0f4d.md | Memory: terkirim ke Hindsight
 
-Bagian dari evaluasi Astro vs perf (owner 20-21 Des 2026; keputusan: tidak migrasi massal ke Astro). Observatory: CLS 0,69 di section#grafik karena kotak beranda diisi app.js tanpa ruang cadangan. Subagent Sonnet 5.5 (effort low) membuat 388a84dc di desojk-v3 (hanya desojk.css +17 baris min-height/aspect-ratio, selector hanya di beranda; diverifikasi orkestrator). Build build_dist_desojk.py (895 file, tanpa generate ulang data) lalu deploy produksi 332ba53b atas arahan owner 'kamu aja yang lakukan semua'. Branch main / Netlify des.lotmetrik tidak disentuh; desojk-v3 di-push. Observatory sesudah: HP 80, desktop 99, CLS 0; TBT 516 ms tetap. E2E 6/6 tanpa error/overflow.
+Owner 21 Des 2026 'lanjut semuanya'. Subagent Sonnet 5.5 low: ea7743b7 di branch perf-tbt (defer data.js/app.js, font Google non-blocking, init app.js dipecah setTimeout(0), font fallback bermetrik di _update/release_pages.py + 23 rilis diregenerasi). Orkestrator: uji deep-link 10/10 identik dengan produksi lama, ff ke desojk-v3, build_dist_desojk, deploy 2418ff44. Observatory: / HP 95 desktop 98 CLS 0; /rilis/rilis-juli-2026 HP 75 (TBT 652 ms dari GA4 + Clarity) desktop 99 CLS 0. main/Netlify tidak disentuh.
 
-- Bukti: docs/verification-2026-12-21-cls.md
+- Bukti: docs/verification-2026-12-21-tbt.md
 - Agent sebelumnya: Claude Code
-- Repo: C:\Users\GEEKOM A8\Documents\lotmetrik\produk\des\des-daftar-efek-syariah (branch desojk-v3, HEAD bcf9c22b2abf)
-- Kondisi: desojk.web.id live dari desojk-v3 (388a84dc, deploy 332ba53b); branch sinkron origin di bcf9c22b.
+- Repo: C:\Users\GEEKOM A8\Documents\lotmetrik\produk\des\des-daftar-efek-syariah (branch desojk-v3, HEAD 859534e8d96f)
+- Kondisi: desojk.web.id live dari desojk-v3 859534e8 (deploy 2418ff44).
 - Langkah lanjut:
-  - Bila mau lanjut perf: defer data.js/app.js lalu ukur Observatory zona desojk.web.id
+  - Keputusan owner: tunda GA4/Clarity sampai interaksi/idle untuk TBT halaman rilis HP (mengorbankan data kunjungan sangat singkat).
 - Cara verifikasi:
-  - curl -s https://desojk.web.id/desojk.css | grep -c 'ruang cadangan'
-  - git -C Documents/lotmetrik/produk/des/des-daftar-efek-syariah log -1 desojk-v3
+  - Cloudflare Observatory zona ef25ef11 desojk.web.id/ dan /rilis/rilis-juli-2026
 
