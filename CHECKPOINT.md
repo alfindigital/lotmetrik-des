@@ -1,18 +1,16 @@
 <!-- ai-hub-checkpoint project=lotmetrik-des -->
-## lotmetrik-des - desojk.web.id: GA4 + Clarity ditunda 3 dtk, halaman rilis HP 75->91, beranda 99
-- Waktu: 2026-12-21T08:02:30Z | Status pekerjaan: VERIFIED | Commit: 1537f68b
-- Record: checkpoints/events/2026-12/lotmetrik-des-832a5661a5ec5af1ba928bc6628cb010.md | Memory: terkirim ke Hindsight
+## lotmetrik-des - desojk.web.id: beranda di-prerender, HTML mentah 46 -> ±1284 kata
+- Waktu: 2026-12-21T09:58:53Z | Status pekerjaan: VERIFIED | Commit: f35b67e3
+- Record: checkpoints/events/2026-12/lotmetrik-des-16af38c3d28250538ffb8a1c055f61df.md | Memory: terkirim ke Hindsight
 
-Keputusan owner 21 Des 2026 ('ya setelah beberapa detik aja'): analytics.js (dipakai semua halaman desojk) memuat skrip GA4 + Clarity 3 dtk setelah load atau saat pointerdown/keydown/touchstart; antrean gtag/clarity tetap aktif sejak awal. scroll tidak dipakai karena geser otomatis saat render memicunya. Commit 2c6bed9b, deploy 13a8c380. Produksi: collect GA4 + Clarity tetap terkirim (±3,6 dtk diam, ±0,95 dtk saat ketuk). Observatory: / HP 99 TBT 8 ms; /rilis/rilis-juli-2026 HP 91 TBT 0 (dari 75/652). Biaya: kunjungan < ±3 dtk tanpa sentuhan tidak tercatat GA4/Clarity (Cloudflare Web Analytics tetap).
+Owner 21 Des 2026 'LANJUTKAN TENTANG ASTRO'. Subagent: _update/prerender_home.py (Playwright Python + Chrome) mengisi 15 kontainer beranda dari render app.js ke dist/index.html; app.js tidak diubah (render innerHTML, idempoten). Orkestrator: ff ke desojk-v3, deploy cab0ac62, deep-link produksi sama, Observatory HP 99->98 (LCP 1764->1943 ms), desktop 97->96, CLS 0. AGENTS.md: build butuh Playwright + Chrome.
 
-- Bukti: docs/verification-2026-12-21-tbt.md
+- Bukti: docs/verification-2026-12-21-prerender.md
 - Agent sebelumnya: Claude Code
-- Repo: C:\Users\GEEKOM A8\Documents\lotmetrik\produk\des\des-daftar-efek-syariah (branch desojk-v3, HEAD 1537f68b1f7f)
-- Kondisi: desojk.web.id live dari desojk-v3 1537f68b.
-- Menunggu keputusan owner:
-  - Tunda GA4/Clarity 3 dtk (21 Des 2026).
+- Repo: C:\Users\GEEKOM A8\Documents\lotmetrik\produk\des\des-daftar-efek-syariah (branch desojk-v3, HEAD f35b67e39cb5)
+- Kondisi: desojk.web.id live dari desojk-v3 f35b67e3.
 - Langkah lanjut:
   - Tidak ada.
 - Cara verifikasi:
-  - Observatory zona ef25ef11: / dan /rilis/rilis-juli-2026
+  - curl -A GPTBot https://desojk.web.id/ | hitung kata
 
