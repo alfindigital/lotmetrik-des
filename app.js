@@ -5,6 +5,8 @@
    ===================================================================== */
 (function(){
 "use strict";
+/* font Google dimuat non-blocking (CSP melarang onload inline) */
+(function(){var f=document.querySelector("link[data-fontcss]");if(f)f.media="all";})();
 var DES = window.DES;
 if(!DES){document.body.innerHTML='<p style="padding:40px">Gagal memuat data.</p>';return;}
 var META=DES.meta, NAMES=DES.names, PRES=DES.present, N=META.length;
@@ -427,5 +429,8 @@ var toastT;function toast(m){var e=$('#toast');e.textContent=m;e.classList.add('
 function scrollTo(s){var t=$(s);if(t)t.scrollIntoView({behavior:reduceMotion()?'auto':'smooth',block:'start'});}
 
 /* ---------- INIT ---------- */
-renderHero();buildPanduan();renderChart();renderChartSR();buildTimeline();applyHash();
+/* Dipecah per langkah + yield ke browser (kurangi long task / TBT). Urutan tetap; applyHash terakhir. */
+[renderHero,renderChart,buildTimeline,renderChartSR,buildPanduan,applyHash].reduce(function(p,fn){
+  return p.then(function(){return new Promise(function(r){setTimeout(function(){fn();r();},0);});});
+},Promise.resolve());
 })();

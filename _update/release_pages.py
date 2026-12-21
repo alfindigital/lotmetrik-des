@@ -136,11 +136,18 @@ def _social_html() -> str:
 
 def _base_css() -> str:
     return """
+/* Fallback bermetrik sama dengan font web (size-adjust + override), cegah geser saat swap font. */
+@font-face{font-family:'PJS Fallback';font-weight:400 500;src:local('Arial'),local('Liberation Sans'),local('Helvetica Neue'),local('Helvetica');size-adjust:102%;ascent-override:101.8%;descent-override:21.8%;line-gap-override:0%}
+@font-face{font-family:'PJS Fallback';font-weight:600;src:local('Arial Bold'),local('Liberation Sans Bold'),local('Helvetica Neue Bold'),local('Helvetica Bold');size-adjust:98.0%;ascent-override:105.9%;descent-override:22.7%;line-gap-override:0%}
+@font-face{font-family:'PJS Fallback';font-weight:700;src:local('Arial Bold'),local('Liberation Sans Bold'),local('Helvetica Neue Bold'),local('Helvetica Bold');size-adjust:100.0%;ascent-override:103.8%;descent-override:22.2%;line-gap-override:0%}
+@font-face{font-family:'PJS Fallback';font-weight:800;src:local('Arial Bold'),local('Liberation Sans Bold'),local('Helvetica Neue Bold'),local('Helvetica Bold');size-adjust:101.0%;ascent-override:102.8%;descent-override:22.0%;line-gap-override:0%}
+@font-face{font-family:'JBM Fallback';font-weight:400 500;src:local('Courier New'),local('Liberation Mono'),local('Menlo');size-adjust:100%;ascent-override:102%;descent-override:30%;line-gap-override:0%}
+@font-face{font-family:'JBM Fallback';font-weight:600 800;src:local('Courier New Bold'),local('Liberation Mono Bold'),local('Menlo Bold');size-adjust:100%;ascent-override:102%;descent-override:30%;line-gap-override:0%}
 :root{--navy:#0B1F3A;--teal:#0F9488;--teal-text:#0D7A70;--teal-soft:rgba(20,184,166,.12);
 --red:#DC2626;--red-text:#B91C1C;--red-soft:rgba(239,68,68,.10);--amber:#D97706;
 --off:#F5F7FA;--muted:#5F7186;--secondary:#44566B;--border:#D7DEE7;--surface:#fff;
---mono:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;
---sans:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif}
+--mono:'JetBrains Mono','JBM Fallback',ui-monospace,Menlo,Consolas,monospace;
+--sans:'Plus Jakarta Sans','PJS Fallback',ui-sans-serif,system-ui,sans-serif}
 [data-theme="terminal"]{--off:#0B1F3A;--surface:#122A4A;--navy:#F5F7FA;--muted:#B9C4D2;
 --secondary:#EAEEF3;--border:#284B76;--teal:#2DD4BF;--teal-text:#5EEAD4;
 --teal-soft:rgba(45,212,191,.18);--red:#FCA5A5;--red-text:#FCA5A5;--red-soft:rgba(248,113,113,.18)}
