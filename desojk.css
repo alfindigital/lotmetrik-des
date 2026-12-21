@@ -33,6 +33,23 @@
 .scard{border-radius:10px;padding:14px 16px}
 .card{border-radius:12px}
 
+/* ---------- ruang cadangan (cegah layout shift) ----------
+   Kotak di bawah ini diisi app.js setelah data.js datang. Tanpa tinggi
+   cadangan, halaman melompat saat JS terlambat (CLS 0.69, 21 Des 2026).
+   Nilai = tinggi isi akhir; setelah JS jalan tampilan tetap sama. */
+.hero-delta{min-height:33px}
+#heroMetrics{min-height:78px}
+#chartHost{aspect-ratio:1000/380}
+#timeline{min-height:84px}
+#pSumRow{min-height:126px}
+.io-cols{min-height:300px}
+@media(max-width:560px){
+  .hero-delta{min-height:74px}
+  #heroMetrics{min-height:69px}
+  #timeline{min-height:90px}
+  #pSumRow{min-height:213px}
+}
+
 @media(max-width:560px){
   .hero{margin-top:14px}
   .hero-in{padding:18px 16px}
