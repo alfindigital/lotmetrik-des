@@ -6,6 +6,7 @@ Jalankan dari root repo:  python _update/build_dist_desojk.py (termasuk prerende
 Deploy (butuh izin owner):  npx wrangler@4 pages deploy dist --project-name desojk-web-id --branch main --commit-dirty=true
 """
 import os
+import re
 import shutil
 import sys
 
@@ -17,7 +18,16 @@ FILES = [
     "index.html", "404.html", "app.js", "data.js", "funnel.js", "share.js", "analytics.js", "desojk.css",
     "favicon.svg", "favicon-96.png", "apple-touch-icon.png", "og.png", "robots.txt", "sitemap.xml", "_headers",
 ]
-DIRS = ["saham", "rilis"]
+DIRS = ["saham", "rilis", "fonts"]
+
+# Font dari situs sendiri (lisensi OFL). HTML sumber masih menulis tautan Google Fonts; build ini menggantinya di dist.
+GOOGLE_FONT_TAG = re.compile(
+    r'(?:<noscript>)?<link [^>]*https://fonts\.(?:googleapis|gstatic)\.com[^>]*>(?:</noscript>)?\n?')
+FONT_HEAD = (
+    '<link rel="preload" as="font" type="font/woff2" href="/fonts/plus-jakarta-sans-latin.woff2" crossorigin>\n'
+    '<link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono-latin.woff2" crossorigin>\n'
+    "<style>@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/plus-jakarta-sans-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}"
+    "@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400 800;font-display:swap;src:url('/fonts/jetbrains-mono-latin.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>\n")
 
 
 def cf_redirects(src: str) -> str:
@@ -34,6 +44,28 @@ def cf_redirects(src: str) -> str:
             continue
         out.append(line)
     return "\n".join(out).rstrip() + "\n"
+
+
+def self_host_fonts() -> int:
+    """Ganti tautan Google Fonts dengan font sendiri di semua HTML dist. Gagal keras kalau ada yang tertinggal."""
+    count = 0
+    for top, _, files in os.walk(DIST):
+        for name in files:
+            if not name.endswith(".html"):
+                continue
+            path = os.path.join(top, name)
+            with open(path, encoding="utf-8", newline="") as f:
+                src = f.read().replace("\r\n", "\n")
+            first = GOOGLE_FONT_TAG.search(src)
+            if not first:
+                sys.exit(f"[GAGAL] tautan font tidak ditemukan: {path}")
+            out = src[:first.start()] + FONT_HEAD + GOOGLE_FONT_TAG.sub("", src[first.start():])
+            if "fonts.googleapis.com" in out or "fonts.gstatic.com" in out:
+                sys.exit(f"[GAGAL] Google Fonts masih tertinggal: {path}")
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(out)
+            count += 1
+    return count
 
 
 def clear_dist() -> None:
@@ -63,6 +95,8 @@ def main() -> None:
         red = cf_redirects(f.read())
     with open(os.path.join(DIST, "_redirects"), "w", encoding="utf-8", newline="\n") as f:
         f.write(red)
+
+    print(f"[OK] font sendiri dipasang di {self_host_fonts()} halaman")
 
     import prerender_home  # beranda statis (butuh playwright + Chrome; gagal keras kalau tidak ada)
     prerender_home.main(DIST)

@@ -21,6 +21,7 @@
 - Domain di generator: `SITE = "https://desojk.web.id"`. `index.html` sekarang UTF-8 (dulu cp1252, judul tampil "�" di live lama).
 - Beacon Cloudflare Web Analytics lama (token situs lama) sengaja dilepas dari `index.html`.
 - **LIVE 2 Nov 2026** di https://desojk.web.id (Pages `desojk-web-id`, akun `b534acd3…`), diverifikasi: `/`, `/saham/<kode>`, `/rilis/<slug>`, alias 301 rilis, 404 untuk file internal, font + motif termuat di bawah CSP. `_headers` img-src kini mengizinkan `https://www.googletagmanager.com` (piksel GA4 dulu diblokir). des.lotmetrik.my.id sengaja TIDAK dialihkan (keputusan owner: independen).
+- Font dari situs sendiri (`fonts/`, bukan Google Fonts): `build_dist_desojk.py` mengganti tautan Google di semua HTML `dist/` dan gagal bila ada yang tertinggal. HTML sumber dan generator memang masih menulis tautan Google; biarkan.
 - Jebakan Cloudflare Pages: rewrite `200` ke `:x.html` (gaya Netlify) bikin loop 308. `build_dist_desojk.py` membuangnya otomatis; jangan tambahkan lagi di `dist/_redirects`.
 - Deploy: `python _update/generate_saham.py` → `python _update/render_og.py` → `python _update/build_dist_desojk.py` (rakit `dist/` daftar putih + `_redirects` versi Cloudflare + prerender beranda lewat `_update/prerender_home.py`; butuh Playwright Python + Chrome, build gagal bila tidak ada) → `npx wrangler@4 pages deploy dist --project-name desojk-web-id --branch main --commit-dirty=true` (akun Cloudflare utama, proyek Pages parkir desojk dari `Documents/Apps/domain-parking`; **izin owner wajib**).
 
