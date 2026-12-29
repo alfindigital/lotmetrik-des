@@ -2,13 +2,13 @@
 
 > Pemilik project adalah NON-CODER. Jelaskan dalam Bahasa Indonesia santai, langkah "ketik ini", tanpa jargon. Laporkan hasil dengan jujur (kalau gagal bilang gagal), verifikasi sebelum klaim selesai.
 
-## Status aktif (9 Okt 2026 — diverifikasi ulang ke live, lihat catatan di bawah)
+## Status aktif (dicek ke situs live 29 Des 2026)
 - **Folder proyek:** `C:\Users\GEEKOM A8\Documents\lotmetrik\produk\des\des-daftar-efek-syariah\` (pindah dari Desktop, Sep 2026) — **situs di ROOT repo ini** (konsolidasi 23 Sep: subfolder `des-flow-tool-v2\` dihapus, dulunya clone kedua repo yang sama).
 - **Handoff AI baru:** baca `HANDOFF.md` di folder ini (lokal saja, gitignored). Skill: `.cursor/skills/des-dashboard/SKILL.md` di folder ini juga. `CURSOR-HANDOFF.md` sudah TIDAK ADA — jangan dicari.
-- **Versi:** v2.5 LIVE. Cache **`?v=301`** (sama di lokal & live — dicek 9 Okt 2026). Commit konten terakhir: `f7e1bc50` di `lotmetrik-des` (cek `git log -1` untuk HEAD — commit docs tidak mengubah situs).
+- **Versi:** v2.5 LIVE. Cache des.lotmetrik.my.id **`?v=302`**, desojk.web.id **`?v=305`**. Data: 22 periode, 639 saham, KEP-31/PM.01/2026 berlaku 1 Des 2026.
 - **Funnel:** `funnel.js` **v3** (internal, lihat komentar baris 1 file) — delay 5s, circle countdown **10s**, CTA `t.me/lotmetrik`, key sessionStorage **`lotmetrik-tg-funnel-v3`**.
 - **Reminder Worker:** **DIHAPUS** di Cloudflare (bukan cuma dimatikan). Update DES pakai kalender + OJK.
-- **PENTING — dokumen ini pernah basi 12 commit:** per 4 Agu, angka `?v=`/commit di file ini SUDAH disamakan lagi ke live. Tapi ini bisa basi lagi kapan saja kalau kerja lanjut tanpa update baris ini. **Sebelum percaya angka di atas, cek dulu:** `grep -o '?v=[0-9]*' index.html` (lokal) vs `curl -s https://des.lotmetrik.my.id/ | grep -o 'app.js?v=[0-9]*'` (live). Kalau beda, dokumen ini yang salah, bukan situsnya.
+- **Sebelum percaya angka di atas, cek dulu:** `grep -o '?v=[0-9]*' index.html` (lokal) vs `curl -s https://des.lotmetrik.my.id/ | grep -o 'app.js?v=[0-9]*'` (live). Kalau beda, dokumen ini yang salah, bukan situsnya.
 - **Fokus sekarang:** promosi sosmed + pantau GA4/Clarity/GSC — bukan fitur baru.
 - **Sinkron:** `git push` `main` di **repo ini** (`lotmetrik-des`) = auto-deploy Netlify. Tiap ubah JS/CSS/data → naikkan `?v=` di `index.html` + loader di `share.js` + `CACHE_V` generator.
 - Standar produk: **gratis lead magnet**, bukan one-time sale. JANGAN paywall.
@@ -17,7 +17,7 @@
 - Keputusan owner 2 Nov 2026: **desojk.web.id dan des.lotmetrik.my.id jalan INDEPENDEN masing-masing.** TIDAK ada redirect 301 di antara keduanya; jangan usulkan lagi. desojk tetap "by Lotmetrik" + funnel Telegram, isi lengkap, desain **"Klasik dipoles"** (dipilih owner 2 Nov 2026 dari 3 mockup nyata): palet, huruf, logo, popup, og.png SAMA dengan situs lama (navy + teal, Plus Jakarta Sans + JetBrains Mono); bedanya hanya kotak atas beranda (.hero: angka total, rilis + KEP, masuk/keluar/net, cek status). Versi pertama "Islami geometris" (hijau-emas, serif Fraunces, motif) DITOLAK owner ("jelek banget") - jangan dihidupkan lagi.
 - desojk hidup di branch **`desojk-v3`**, des.lotmetrik di `main`. JANGAN merge `desojk-v3` ke `main` (push `main` = Netlify des.lotmetrik berubah jadi desojk).
 - Rilis DES baru = update DUA kali: data/Excel di `main` (des.lotmetrik) DAN di `desojk-v3` (lalu deploy Pages di bawah).
-- Tampilan diatur **satu file `desojk.css`** (dimuat SETELAH `<style>` bawaan tiap halaman, termasuk semua halaman generator). Ubah desain di file ini, bukan di CSS inline generator. Tiap ubah CSS/JS: naikkan `?v=` (sekarang `303`) di `index.html` + `CACHE_V` generator.
+- Tampilan diatur **satu file `desojk.css`** (dimuat SETELAH `<style>` bawaan tiap halaman, termasuk semua halaman generator). Ubah desain di file ini, bukan di CSS inline generator. Tiap ubah CSS/JS: naikkan `?v=` (sekarang `305`) di `index.html` + `CACHE_V` generator.
 - Domain di generator: `SITE = "https://desojk.web.id"`. `index.html` sekarang UTF-8 (dulu cp1252, judul tampil "�" di live lama).
 - Beacon Cloudflare Web Analytics lama (token situs lama) sengaja dilepas dari `index.html`.
 - **LIVE 2 Nov 2026** di https://desojk.web.id (Pages `desojk-web-id`, akun `b534acd3…`), diverifikasi: `/`, `/saham/<kode>`, `/rilis/<slug>`, alias 301 rilis, 404 untuk file internal, font + motif termuat di bawah CSP. `_headers` img-src kini mengizinkan `https://www.googletagmanager.com` (piksel GA4 dulu diblokir). des.lotmetrik.my.id sengaja TIDAK dialihkan (keputusan owner: independen).
@@ -38,7 +38,7 @@ Web freebie data Daftar Efek Syariah (DES) OJK 2016–2026, brand **Lotmetrik**.
 - Statis tanpa build: `index.html` + `app.js` + `data.js`. Zero dependency runtime.
 - **`saham/`** = 850 halaman SEO (DIGENERATE). **JANGAN edit manual** - ubah `_update/generate_saham.py`, lalu `python _update/generate_saham.py`.
 - **`rilis/`** = hub arsip + satu halaman SEO per rilis (DIGENERATE). Ubah `_update/release_pages.py`, lalu jalankan `python _update/generate_saham.py`.
-- **Rilis terbaru:** canonical `/rilis/rilis-juli-2026`; alias `/rilis-terbaru`, `/rilis-juli-2026`, `/rilis/juni-2026`, dan `/rilis/rilis-juni-2026` diarahkan 301.
+- **Rilis terbaru:** `/rilis/rilis-desember-2026`; `/rilis-terbaru` diarahkan 301 ke sana.
 - `share.js` = Bagikan + theme di halaman saham/rilis.
 - `analytics.js` = GA4 (`G-KJVN9Z014V`) + Microsoft Clarity (`xrvlyaao2k`). **Jangan pakai inline `<script>`** — CSP `script-src 'self'` + daftar putih memblokir inline. Domain pihak ketiga wajib didaftarkan di `_headers`.
 - `_update/` = kit update semester: `parse_des.py`, `build_data.py` (panggil generator), `generate_saham.py`, `render_og.py`, `ojk_excel/`, `fonts/`.

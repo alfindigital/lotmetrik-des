@@ -1,16 +1,14 @@
 <!-- ai-hub-checkpoint project=lotmetrik-des -->
-## lotmetrik-des - desojk.web.id: beranda di-prerender, HTML mentah 46 -> ±1284 kata
-- Waktu: 2026-12-21T09:58:53Z | Status pekerjaan: VERIFIED | Commit: f35b67e3
-- Record: checkpoints/events/2026-12/lotmetrik-des-16af38c3d28250538ffb8a1c055f61df.md | Memory: terkirim ke Hindsight
+## lotmetrik-des - Dua situs memakai DES Periode II 2026
+- Waktu: 2026-12-29T18:20:00+07:00 | Status pekerjaan: VERIFIED | Commit: main 2e9d0e12, desojk-v3 0b455622
 
-Owner 21 Des 2026 'LANJUTKAN TENTANG ASTRO'. Subagent: _update/prerender_home.py (Playwright Python + Chrome) mengisi 15 kontainer beranda dari render app.js ke dist/index.html; app.js tidak diubah (render innerHTML, idempoten). Orkestrator: ff ke desojk-v3, deploy cab0ac62, deep-link produksi sama, Observatory HP 99->98 (LCP 1764->1943 ms), desktop 97->96, CLS 0. AGENTS.md: build butuh Playwright + Chrome.
+des.lotmetrik.my.id berasal dari main (Netlify, v=302). desojk.web.id berasal dari desojk-v3 (Cloudflare Pages manual, v=305). Keduanya memuat 22 periode dan 639 saham, berlaku 1 Des 2026.
 
-- Bukti: docs/verification-2026-12-21-prerender.md
-- Agent sebelumnya: Claude Code
-- Repo: C:\Users\GEEKOM A8\Documents\lotmetrik\produk\des\des-daftar-efek-syariah (branch desojk-v3, HEAD f35b67e39cb5)
-- Kondisi: desojk.web.id live dari desojk-v3 f35b67e3.
+- Agent sebelumnya: Claude Code (Opus 5.6)
+- Repo: alfindigital/lotmetrik-des (publik)
+- Kondisi: Checkout lokal ada di desojk-v3. Jangan gabungkan desojk-v3 ke main.
 - Langkah lanjut:
-  - Tidak ada.
+  - Tidak ada pekerjaan tertunda. Periode berikutnya: perbarui kedua cabang.
 - Cara verifikasi:
-  - curl -A GPTBot https://desojk.web.id/ | hitung kata
-
+  - curl -s https://des.lotmetrik.my.id/ | grep -o 'app.js?v=[0-9]*'
+  - curl -s https://desojk.web.id/ | grep -o 'app.js?v=[0-9]*'
